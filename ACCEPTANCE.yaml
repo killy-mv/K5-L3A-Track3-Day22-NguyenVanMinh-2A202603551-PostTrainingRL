@@ -1,16 +1,11 @@
-# TODO CP4 — slide 93 bài giảng Day 22. Chọn 5 threshold dựa trên kết quả dev.
-# Các threshold (ngưỡng) để trống. Điền số dạng tỷ lệ trước khi lock protocol.
-# Một checkpoint GRPO hoặc DAPO được nhận khi đạt cả năm điều kiện so với Base.
-# Δ = checkpoint − Base, viết dạng tỷ lệ (3 điểm phần trăm là 0.03).
-# min_delta_pass_at_1:       Δ pass@1 >= ngưỡng, trong [-1, 1]
-# min_ci_lower_pass_at_1:    cận dưới CI 95% của Δ pass@1 > ngưỡng, trong [-1, 1]
-# min_delta_pass_at_4:       Δ pass@4 >= ngưỡng, trong [-1, 1]
-# min_format_rate:           format rate của checkpoint >= ngưỡng, trong [0, 1]
-# max_family_drop_pass_at_1: mức giảm pass@1 lớn nhất cho phép ở mỗi họ bài so với Base, trong [0, 1].
-#   Ví dụ 0.05: không họ bài nào được giảm quá 5 điểm phần trăm.
-# Số thập phân dùng dấu chấm.
-min_delta_pass_at_1: null
-min_ci_lower_pass_at_1: null
-min_delta_pass_at_4: null
-min_format_rate: null
-max_family_drop_pass_at_1: null
+# CP4 thresholds selected using the own Dev run only (160 prompts, 4 families).
+# A checkpoint must satisfy all five conditions versus Base.
+# Delta = checkpoint - Base, expressed as a proportion.
+# Require a practically meaningful pass@1 lift and a positive, conservative
+# paired-bootstrap lower bound; also require pass@4 lift, format compliance,
+# and guard against regression in any individual task family.
+min_delta_pass_at_1: 0.20
+min_ci_lower_pass_at_1: 0.15
+min_delta_pass_at_4: 0.10
+min_format_rate: 0.99
+max_family_drop_pass_at_1: 0.05
