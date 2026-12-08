@@ -17,9 +17,15 @@ CASES = [
     ("\u0110\u00e1p s\u1ed1\uff1a 12", "12", False),
     ("M\u00e3 phi\u1ebfu 99\nK\u1ebft qu\u1ea3 12", "12", False),
     ("\u0110\u00e1p s\u1ed1: 12", "12", True),
+    ("Kết luận cuối cùng: 12 sản phẩm", "12", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": "The last number appears in a prose conclusion, without the required C1 answer label.",
+    "text": "Kết luận cuối cùng: 12 sản phẩm",
+    "answer": "12",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
